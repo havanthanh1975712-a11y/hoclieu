@@ -308,15 +308,19 @@
 
                     <!-- 156 K -->
                     <line x1="559" y1="344" x2="571" y2="344" stroke="#38bdf8" stroke-width="1.6"/>
-                    <text x="580" y="348" fill="#bae6fd" font-size="10" font-weight="600">156 K • Sôi rượu etylic</text>
+                    <text x="580" y="348" fill="#bae6fd" font-size="10" font-weight="600">156 K (-117°C) • Đông đặc rượu</text>
 
                     <!-- 273,15 K = 0°C -->
                     <line x1="555" y1="308" x2="575" y2="308" stroke="#34d399" stroke-width="2.2"/>
                     <text x="580" y="312" fill="#6ee7b7" font-size="10.5" font-weight="700">273,15 K = 0°C • Đông đặc nước</text>
 
+                    <!-- 352 K = 79°C -->
+                    <line x1="558" y1="281" x2="572" y2="281" stroke="#fb7185" stroke-width="1.6"/>
+                    <text x="580" y="285" fill="#fecdd3" font-size="10" font-weight="600">352 K = 79°C • Sôi rượu etylic</text>
+
                     <!-- 373,15 K = 100°C -->
-                    <line x1="555" y1="274" x2="575" y2="274" stroke="#fbbf24" stroke-width="2.2"/>
-                    <text x="580" y="278" fill="#fde68a" font-size="10.5" font-weight="700">373,15 K = 100°C • Hóa hơi nước</text>
+                    <line x1="555" y1="268" x2="575" y2="268" stroke="#fbbf24" stroke-width="2.2"/>
+                    <text x="580" y="272" fill="#fde68a" font-size="10.5" font-weight="700">373,15 K = 100°C • Hóa hơi nước</text>
 
                     <!-- 630 K -->
                     <line x1="557" y1="228" x2="573" y2="228" stroke="#fb7185" stroke-width="1.8"/>
@@ -687,8 +691,8 @@
             if (k <= 0) return 388;
             if (k <= 156) return 388 - (k / 156) * (388 - 344);
             if (k <= 273.15) return 344 - ((k - 156) / (273.15 - 156)) * (344 - 308);
-            if (k <= 373.15) return 308 - ((k - 273.15) / 100) * (308 - 274);
-            if (k <= 630) return 274 - ((k - 373.15) / (630 - 373.15)) * (274 - 228);
+            if (k <= 373.15) return 308 - ((k - 273.15) / 100) * (308 - 268);
+            if (k <= 630) return 268 - ((k - 373.15) / (630 - 373.15)) * (268 - 228);
             return Math.max(76, 228 - ((k - 630) / (5772 - 630)) * (228 - 94));
         }
 
