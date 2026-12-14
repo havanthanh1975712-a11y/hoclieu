@@ -326,11 +326,11 @@
 
                     <!-- Đơn vị hiển thị dưới tâm -->
                     <text id="gaugeDigitalText" x="0" y="31" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="800" class="font-mono-tech">
-                        1.0×10⁵ Pa
+                        1.00×10⁵ Pa
                     </text>
 
-                    <!-- Kim chỉ áp suất -->
-                    <g id="gaugeNeedle" transform="rotate(-135)">
+                    <!-- Kim chỉ áp suất (Mặc định góc 0 deg hướng sang phải 3 giờ; góc 135 deg là số 0, góc 270 deg là số 1.0, góc 405 deg là số 2.0) -->
+                    <g id="gaugeNeedle" transform="rotate(270)">
                         <line x1="-10" y1="0" x2="36" y2="0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
                         <circle r="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
                     </g>
@@ -755,10 +755,10 @@
                 adiabaticGlow.setAttribute('opacity', sim.progress > 5 ? (0.4 + compRatio * 0.6).toFixed(2) : '0');
                 heatOutArrows.setAttribute('opacity', '0');
             }
-
-            // Xoay kim đồng hồ áp kế (-135deg ứng với P=0; +135deg ứng với P=2.0)
-            const clampedP = Math.min(Math.max(P, 0), 2.3);
-            const angleDeg = -135 + (clampedP / 2.0) * 270;
+            // Xoay kim đồng hồ áp kế:
+            // Vạch 0 nằm ở góc 135°, vạch 1.0 nằm ở 270° (đỉnh 12h), vạch 2.0 nằm ở 405° (4h30)
+            const clampedP = Math.min(Math.max(P, 0), 2.05);
+            const angleDeg = 135 + (clampedP / 2.0) * 270;
             gaugeNeedle.setAttribute('transform', `rotate(${angleDeg.toFixed(1)})`);
             gaugeDigitalText.textContent = `${P.toFixed(2)}×10⁵ Pa`;
 
