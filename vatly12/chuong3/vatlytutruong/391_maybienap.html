@@ -20,7 +20,6 @@
         /* Dải ruy-băng vàng cam vát góc bo mềm đè chồng lên dải vàng nhạt */
         .header-ribbon-overlap {
             clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 100%, 0% 100%);
-            border-bottom-right-radius: 18px;
         }
         /* Dải phụ bên dưới huy hiệu */
         .header-sub-ribbon {
@@ -113,57 +112,95 @@
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden overflow-x-hidden overflow-y-auto flex flex-col justify-between bg-[#162330]">
 
-    <!-- 1. HEADER CỐ ĐỊNH (~82px) GIỮ NGUYÊN HÌNH MẪU VỚI DẢI MÀU 1 VÁT GÓC ĐÈ CHỒNG LÊN DẢI MÀU 2 -->
-    <header class="w-full h-auto lg:h-[82px] bg-[#162330] border-b border-slate-700/80 relative shrink-0 z-30 shadow-xl overflow-hidden">
-        <!-- DẢI MÀU 2 (LỚP NỀN DƯỚI Ở GÓC PHẢI): Thanh ngang màu vàng nhạt (#fde68a) & Vùng tối tên thí nghiệm -->
-        <div class="hidden lg:flex flex-col absolute top-0 right-0 w-[44%] h-full z-10">
-            <!-- Thanh ngang vàng nhạt -->
-            <div class="w-full h-[30px] bg-[#fde68a] flex items-center justify-end pr-6 pl-12 shadow-sm">
-                <span class="text-slate-900 text-xs font-extrabold tracking-wider uppercase">
-                    VẬT LÍ 12 • SÁCH MÔ PHỎNG THÍ NGHIỆM
-                </span>
+    <!-- 1. HEADER CỐ ĐỊNH CHUẨN HÌNH MẪU (HIỂN THỊ TRÊN MỌI KÍCH THƯỚC KHUNG XEM) -->
+    <header class="relative w-full h-[78px] bg-[#162330] shrink-0 select-none z-30 shadow-xl">
+        <div class="relative w-full h-full">
+            <!-- LỚP DƯỚI (Z-10): Góc trên phải màu vàng nhạt (#fde68a) + Tiêu đề bài thí nghiệm bên dưới -->
+            <div class="absolute top-0 right-0 w-[44%] h-full flex flex-col z-10">
+                <div class="h-[34px] bg-[#fde68a] flex items-center justify-end pr-3 sm:pr-6 pl-8 sm:pl-14 shadow-sm">
+                    <span class="text-[#162330] font-extrabold text-[9.5px] sm:text-[11px] xl:text-[12px] tracking-wide uppercase truncate">
+                        VẬT LÍ 12 • SÁCH MÔ PHỎNG THÍ NGHIỆM
+                    </span>
+                </div>
+                <div class="flex-1 bg-[#1b2b3a] border-b border-slate-700/80 flex items-center justify-center pl-6 sm:pl-10 pr-2 sm:pr-4">
+                    <h2 class="text-white font-extrabold text-[12px] sm:text-[15px] xl:text-[18px] tracking-wide drop-shadow text-center leading-tight">
+                        Nguyên Lí Làm Việc Máy Biến Áp
+                    </h2>
+                </div>
             </div>
-            <!-- Vùng tối chứa Tên thí nghiệm -->
-            <div class="flex-1 bg-[#162330] flex items-center justify-center pl-10 pr-4">
-                <h2 class="text-white font-extrabold text-lg xl:text-xl tracking-tight text-center drop-shadow">
-                    Nguyên lí máy biến áp
-                </h2>
-            </div>
-        </div>
 
-        <!-- DẢI MÀU 1 (LỚP TRÊN VÁT GÓC ĐÈ CHỒNG LÊN DẢI MÀU 2): Ruy-băng cam vàng rộng ~65% -->
-        <div class="relative z-20 w-full lg:w-[65%] h-full flex flex-col justify-between pointer-events-none">
-            <!-- Dải ruy-băng cam vàng chính -->
-            <div class="header-ribbon-overlap w-full h-[54px] bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#fbbf24] flex items-center pl-24 sm:pl-28 pr-12 shadow-[0_4px_15px_rgba(0,0,0,0.45)]">
-                <h1 class="text-white font-extrabold text-sm sm:text-lg xl:text-[22px] tracking-wide uppercase truncate drop-shadow-md">
+            <!-- LỚP TRÊN (Z-20): Dải ruy-băng gradient vàng cam vát góc đè chồng lên dải vàng nhạt -->
+            <div class="absolute top-0 left-0 w-[64%] h-[56px] bg-gradient-to-r from-[#d97706] via-[#f59e0b] to-[#fbbf24] header-ribbon-overlap z-20 flex items-center pl-[94px] sm:pl-[104px] pr-10 sm:pr-12 shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
+                <h1 class="text-white font-extrabold text-[14px] sm:text-lg xl:text-[23px] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] truncate">
                     Chương 2: VẬT LÝ TỪ TRƯỜNG
                 </h1>
             </div>
 
-            <!-- Dải phụ phía dưới ruy-băng -->
-            <div class="header-sub-ribbon w-[72%] sm:w-[62%] h-[26px] bg-[#243447]/95 border-t border-slate-500/30 flex items-center pl-24 sm:pl-28 pr-8">
-                <p class="text-[11px] sm:text-xs text-slate-200 font-medium tracking-wide truncate">
+            <!-- Dải phụ phía dưới ruy-băng vàng cam -->
+            <div class="absolute bottom-0 left-0 w-[46%] sm:w-[39%] h-[22px] bg-[#243748]/95 border-b border-r border-slate-500/40 header-sub-ribbon z-10 flex items-center pl-[94px] sm:pl-[104px] pr-4">
+                <span class="text-slate-200 text-[10px] sm:text-[11px] font-medium tracking-wide truncate">
                     Sách mô phỏng thí nghiệm - Vật lí 12
-                </p>
+                </span>
             </div>
         </div>
 
-        <!-- HUY HIỆU HÌNH KHIÊN VIỀN VÀNG NỔI BÊN GÓC TRÁI (Z-30) -->
-        <div class="absolute top-1 left-3 sm:left-4 z-30 w-[68px] sm:w-[74px] h-[74px] bg-gradient-to-b from-[#1e293b] to-[#0f172a] border-2 border-[#fbbf24] rounded-b-[28px] rounded-t-lg flex flex-col items-center justify-center shadow-[0_6px_16px_rgba(0,0,0,0.65)] px-1">
-            <span class="text-[6px] font-extrabold text-[#fde68a] tracking-tighter uppercase leading-none mb-0.5">NỀN TẢNG VẬT LÍ</span>
-            <svg class="w-7 h-7 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="12" r="2.3" fill="#fbbf24"/>
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(30 12 12)"/>
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(90 12 12)"/>
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(150 12 12)"/>
-            </svg>
-            <span class="text-[6px] font-extrabold text-[#fde68a] text-center leading-[1.05] mt-0.5 uppercase">MÔ PHỎNG<br>THÍ NGHIỆM</span>
-        </div>
+        <!-- HUY HIỆU HÌNH KHIÊN VIỀN VÀNG CHUẨN 100% HÌNH MẪU (Z-30) -->
+        <div class="absolute top-[2px] left-2.5 sm:left-4 z-30 w-[76px] sm:w-[78px] h-[82px] sm:h-[84px] drop-shadow-[0_5px_12px_rgba(0,0,0,0.7)] pointer-events-none">
+            <svg viewBox="0 0 110 120" class="w-full h-full overflow-visible">
+                <defs>
+                    <linearGradient id="shieldBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#203447"/>
+                        <stop offset="100%" stop-color="#13202c"/>
+                    </linearGradient>
+                    <linearGradient id="shieldGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fde68a"/>
+                        <stop offset="50%" stop-color="#f59e0b"/>
+                        <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                    <radialGradient id="nucleusGrad" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#fef9c3"/>
+                        <stop offset="55%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#b45309"/>
+                    </radialGradient>
+                    <!-- Đường cong chuẩn ôm theo đỉnh vòm chữ NỀN TẢNG VẬT LÍ -->
+                    <path id="shieldTopArc" d="M 16,33 A 42,30 0 0,1 94,33"/>
+                </defs>
 
-        <!-- Thanh tiêu đề responsive dành riêng cho màn hình điện thoại/tablet (< lg) -->
-        <div class="flex lg:hidden items-center justify-between bg-[#fde68a] text-slate-900 px-3 py-1 text-[11px] font-extrabold">
-            <span>VẬT LÍ 12 • SÁCH MÔ PHỎNG</span>
-            <span class="uppercase text-amber-900">Nguyên lí máy biến áp</span>
+                <!-- Thân khiên ngoài: đỉnh vòm tròn, vai bậc nhẹ hai bên, đáy nhọn bo góc -->
+                <path d="M 55 3 C 77 3 93 13 96 24 L 102 27 L 102 78 C 102 95 76 109 55 117 C 34 109 8 95 8 78 L 8 27 L 14 24 C 17 13 33 3 55 3 Z"
+                      fill="url(#shieldBgGrad)" stroke="url(#shieldGoldGrad)" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Viền chỉ vàng mảnh chạy song song bên trong (hở đoạn đỉnh vòm để đặt chữ) -->
+                <path d="M 17 29 L 13 31 L 13 77 C 13 91 37 104 55 111 C 73 104 97 91 97 77 L 97 31 L 93 29"
+                      fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+
+                <!-- Dòng chữ trắng sáng uốn cong trên đỉnh vòm -->
+                <text fill="#f8fafc" font-size="8.2" font-weight="800" letter-spacing="0.45" font-family="Inter, sans-serif">
+                    <textPath href="#shieldTopArc" startOffset="50%" text-anchor="middle">NỀN TẢNG VẬT LÍ</textPath>
+                </text>
+
+                <!-- Biểu tượng nguyên tử ở trung tâm khiên -->
+                <g transform="translate(55, 58)">
+                    <!-- 3 quỹ đạo elip vàng nhạt -->
+                    <g stroke="#f5d08a" stroke-width="1.65" fill="none" opacity="0.95">
+                        <ellipse cx="0" cy="0" rx="23" ry="8.5" transform="rotate(30)"/>
+                        <ellipse cx="0" cy="0" rx="23" ry="8.5" transform="rotate(90)"/>
+                        <ellipse cx="0" cy="0" rx="23" ry="8.5" transform="rotate(150)"/>
+                    </g>
+                    <!-- Hạt nhân phát sáng -->
+                    <circle cx="0" cy="0" r="4.8" fill="url(#nucleusGrad)"/>
+                    <!-- Các hạt electron vàng trên quỹ đạo -->
+                    <circle cx="19.5" cy="11.2" r="2.2" fill="#fde68a"/>
+                    <circle cx="-19.5" cy="11.2" r="2.2" fill="#fde68a"/>
+                    <circle cx="0" cy="-22.5" r="2.2" fill="#fde68a"/>
+                    <circle cx="-19.5" cy="-11.2" r="1.9" fill="#fbbf24"/>
+                    <circle cx="19.5" cy="-11.2" r="1.9" fill="#fbbf24"/>
+                </g>
+
+                <!-- Chữ vàng nhạt phía dưới biểu tượng nguyên tử -->
+                <text x="55" y="91" text-anchor="middle" fill="#fde68a" font-size="8.4" font-weight="800" letter-spacing="0.35" font-family="Inter, sans-serif">MÔ PHỎNG</text>
+                <text x="55" y="101" text-anchor="middle" fill="#fde68a" font-size="8.4" font-weight="800" letter-spacing="0.35" font-family="Inter, sans-serif">THÍ NGHIỆM</text>
+            </svg>
         </div>
     </header>
 
